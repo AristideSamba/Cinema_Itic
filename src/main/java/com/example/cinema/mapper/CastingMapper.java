@@ -1,3 +1,9 @@
+package com.example.cinema.mapper;
+
+import com.example.cinema.dto.CastingDTO;
+import com.example.cinema.model.Casting;
+import org.springframework.stereotype.Component;
+
 @Component
 public class CastingMapper {
 

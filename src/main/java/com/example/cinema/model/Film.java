@@ -107,10 +107,6 @@ public class Film {
     public StatutFilm getStatut() {
         return statut;
     }
-<<<<<<< HEAD
-    public void setStatut(StatutFilm statut){
-        this.statut=statut;
-=======
 
     public void setStatut(StatutFilm statut) {
         this.statut = statut;
@@ -122,7 +118,6 @@ public class Film {
 
     public void setCastings(List<Casting> castings) {
         this.castings = castings;
->>>>>>> cf30441d2bdfcf0440b605195699adbc480e901c
     }
 
     @Override

@@ -1,3 +1,9 @@
+package com.example.cinema.mapper;
+
+import com.example.cinema.dto.SalleDTO;
+import com.example.cinema.model.Salle;
+import org.springframework.stereotype.Component;
+
 @Component
 public class SalleMapper {
 

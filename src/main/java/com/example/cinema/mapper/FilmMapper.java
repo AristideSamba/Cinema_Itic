@@ -1,3 +1,9 @@
+package com.example.cinema.mapper;
+
+import com.example.cinema.dto.FilmDTO;
+import com.example.cinema.model.Film;
+import org.springframework.stereotype.Component;
+
 @Component
 public class FilmMapper {
 

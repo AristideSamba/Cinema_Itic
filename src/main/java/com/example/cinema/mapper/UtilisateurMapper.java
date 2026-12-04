@@ -1,3 +1,9 @@
+package com.example.cinema.mapper;
+
+import com.example.cinema.dto.UtilisateurDTO;
+import com.example.cinema.model.Utilisateur;
+import org.springframework.stereotype.Component;
+
 @Component
 public class UtilisateurMapper {
 
