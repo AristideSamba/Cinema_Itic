@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/films")
+@RequestMapping("/api/Films")
 public class FilmController {
     private final FilmService filmService;
 
@@ -28,7 +28,7 @@ public class FilmController {
 
     @PostMapping
     public ResponseEntity<Film> creer(@RequestBody Film film) {
-        Film cree = filmService.creerFilm(film);
+        Film cree = filmService.creer(film);
         return ResponseEntity.status(HttpStatus.CREATED).body(cree);
     }
 

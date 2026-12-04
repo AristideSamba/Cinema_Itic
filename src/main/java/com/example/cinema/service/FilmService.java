@@ -22,7 +22,7 @@ public class FilmService {
         return filmRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Film introuvable : " + id));
     }
-    public Film creerFilm(Film film) {
+    public Film creer(Film film) {
         return filmRepository.save(film);
     }
 }

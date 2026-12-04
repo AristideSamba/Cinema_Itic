@@ -12,6 +12,7 @@ public class Salle {
     private Long id;
     private String nom;
     private int NumeroSalle;
+    @Enumerated(EnumType.STRING)
     private Equipement equipement;
 
     public Salle() {
