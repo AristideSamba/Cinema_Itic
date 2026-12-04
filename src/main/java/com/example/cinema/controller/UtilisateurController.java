@@ -1,6 +1,7 @@
 package com.example.cinema.controller;
 
 import com.example.cinema.model.Utilisateur;
+import com.example.cinema.service.UtilisateurService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +14,9 @@ public class UtilisateurController {
 
     private final UtilisateurService utilisateurService;
 
+    public UtilisateurController(UtilisateurService utilisateurService) {
+        this.utilisateurService = utilisateurService;
+    }
     @GetMapping
     public List<Utilisateur> getUtilisateurs() {
         return utilisateurService.findAll();
@@ -20,7 +24,7 @@ public class UtilisateurController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Utilisateur> getUtilisateurById(@PathVariable Long id) {
-        return ResponseEntity.ok(utilisateurService.getAuteurById(id));
+        return ResponseEntity.ok(utilisateurService.getUtilisateurById(id));
     }
 
     @PostMapping
