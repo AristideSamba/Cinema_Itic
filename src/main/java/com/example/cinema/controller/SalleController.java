@@ -32,4 +32,15 @@ public class SalleController {
     public ResponseEntity<SalleDTO> creerSalle(@RequestBody SalleDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(salleService.creerSalle(dto));
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<SalleDTO> modifierSalle(@PathVariable Long id, @RequestBody SalleDTO dto) {
+        return ResponseEntity.ok(salleService.modifierSalle(id, dto));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> supprimerSalle(@PathVariable Long id) {
+        salleService.supprimerSalle(id);
+        return ResponseEntity.noContent().build();
+    }
 }
