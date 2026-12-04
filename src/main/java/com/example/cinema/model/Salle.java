@@ -1,4 +1,53 @@
 package com.example.cinema.model;
 
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "Salles")
 public class Salle {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String nom;
+    private int NumeroSalle;
+    private Enum equipement;
+
+    public Salle(){
+
+    }
+    public Salle(String nom, int numeroSalle, Enum equipement){
+        this.nom = nom;
+        this.NumeroSalle = numeroSalle;
+        this.equipement = equipement;
+    }
+
+    public String  getNom() {
+        return nom;
+    }
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+    public int getNumeroSalle() {
+        return NumeroSalle;
+    }
+    public void setNumeroSalle(int numeroSalle) {
+        NumeroSalle = numeroSalle;
+    }
+    public Enum getEquipement() {
+        return equipement;
+    }
+    public void setEquipement(Enum equipement) {
+        this.equipement = equipement;
+    }
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+    public String toString(){
+        return "Salle " + nom + " N" + NumeroSalle + " Equipement" + equipement;
+    }
+
 }
