@@ -10,13 +10,20 @@ public class Casting {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne
+    @JoinColumn(name = "film_id")
     private Film film;
     private String nomPersonnage;
+    @Enumerated(EnumType.STRING)
     private RoleCasting role;
 
+    public void setFilm(Film film) {
+        this.film = film;
+    }
+
     public Casting() {}
-    public Casting(Long filmId, Film film, String nomPersonnage, RoleCasting role) {
-        this.id = filmId;
+    public Casting(Long Id, Film film, String nomPersonnage, RoleCasting role) {
+        this.id = Id;
         this.nomPersonnage = nomPersonnage;
         this.role = role;
         this.film = film;
@@ -24,10 +31,9 @@ public class Casting {
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
     public Film getFilm(){return film;}
-    public void setFilm(){this.film = film;}
     public String getNomPersonnage(){return nomPersonnage;}
-    public void setNomPersonnage(){this.nomPersonnage = nomPersonnage;}
+    public void setNomPersonnage(String nomPersonnage){this.nomPersonnage = nomPersonnage;}
     public RoleCasting getRole(){return role;}
-    public void setRole(){this.role = role;}
+    public void setRole(RoleCasting role){this.role = role;}
 
 }

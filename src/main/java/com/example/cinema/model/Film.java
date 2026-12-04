@@ -1,4 +1,5 @@
 package com.example.cinema.model;
+import com.example.cinema.enums.Genre;
 import com.example.cinema.enums.StatutFilm;
 import jakarta.persistence.*;
 
@@ -13,7 +14,7 @@ public class Film {
     private String titre;
     private String courtSynopsis;
     private int duree;
-    private Enum genre;
+    private Genre genre;
     private Date dateDeSortie;
     private String image;
     private StatutFilm statut;
@@ -22,7 +23,7 @@ public class Film {
     public Film(){
 
     }
-    public Film(String titre, String courtSynopsis, int duree,  Enum genre, Date dateDeSortie, String image, StatutFilm statut) {
+    public Film(String titre, String courtSynopsis, int duree,  Genre genre, Date dateDeSortie, String image, StatutFilm statut) {
         this.titre = titre;
         this.courtSynopsis = courtSynopsis;
         this.duree = duree;
@@ -60,7 +61,7 @@ public class Film {
     public Enum getGenre() {
         return genre;
     }
-    public void setGenre(Enum genre) {
+    public void setGenre(Genre genre) {
         this.genre = genre;
     }
     public Date getDateDeSortie() {
