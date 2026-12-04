@@ -28,19 +28,28 @@
             <form id="film-form" class="formulaire">
                 <input type="hidden" id="film-id">
                 <label>Titre
-                    <input type="text" id="film-titre" required>
+                    <input type="text" id="titre" required>
                 </label>
                 <label>Réalisateur
-                    <input type="text" id="film-realisateur">
+                    <input type="text" id="realisateur">
                 </label>
                 <label>Genre
-                    <input type="text" id="film-genre">
+                    <select id="genre" required>
+                        <option value="">-- Choisir un genre --</option>
+                        <option value="ACTION">Action</option>
+                        <option value="FANTASY">Fontaisie</option>
+                        <option value="K_DRAMA">K-Drame</option>
+                        <option value="SCIENCE_FICTION">Science-fiction</option>
+                        <option value="DC">DC studios</option>
+                        <option value="MARVEL">Marvel</option>
+                        <option value="ANIMATION">Animation</option>
+                    </select>
                 </label>
                 <label>Durée (min)
-                    <input type="number" id="film-duree" min="1" required>
+                    <input type="number" id="duree" min="1" required>
                 </label>
                 <label>Date de sortie
-                    <input type="date" id="film-sortie">
+                    <input type="date" id="dateDeSortie">
                 </label>
                 <div class="actions">
                     <button type="submit" id="film-submit">Enregistrer le film</button>
@@ -48,12 +57,19 @@
                 </div>
             </form>
         </div>
+
         <div class="tableau">
             <table id="films-table">
                 <thead>
-                <tr><th>Titre</th><th>Réalisateur</th><th>Genre</th><th>Durée</th><th>Sortie</th><th>Actions</th></tr>
+                <tr>
+                    <th>Titre</th>
+                    <th>Réalisateur</th>
+                    <th>Genre</th>
+                    <th>Durée</th>
+                    <th>Sortie</th>
+                </tr>
                 </thead>
-                <tbody id="films-body">
+                <tbody id="liste-films">
                 <tr><td class="vide" colspan="6">Aucun film pour le moment. Ajoutez-en un avec le formulaire.</td></tr>
                 </tbody>
             </table>
