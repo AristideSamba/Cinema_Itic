@@ -1,0 +1,56 @@
+@import "Cinema.css";
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+
+body {
+    background-image: url("./avengers.jpg");
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}
+.hero-accueil{
+    position: relative;
+    height: 100vh;
+    background-color: transparent;
+    border: none;
+}
+.hero-texte{
+    color: #b7b6b8;
+    width: 500px;
+}
+
+.hero-accueil h2{
+    color: white;
+    font-size: 3rem;
+    width: 800px;
+}
+
+.hero-accueil .hero-actions{
+    position: absolute;
+    bottom: 20%;
+}
+
+.btn{
+    background-color: #081235;
+    border-radius: 20px;
+    border: solid 1px #081235;
+}
+
+.btn.secondaire{
+    color: white;
+    border: solid 1px #6b6672;
+    border-radius: 20px;
+}
+
+.cine{
+    position: absolute;
+    font-family: "Quicksand", sans-serif;
+    color: white;
+    font-size: 8rem;
+    font-weight: 900;
+    bottom: -29%;
+    right: -2%;
+}
+
+
+
