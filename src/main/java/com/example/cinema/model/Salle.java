@@ -11,7 +11,7 @@ public class Salle {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nom;
-    private int NumeroSalle;
+    private int numeroSalle;
     @Enumerated(EnumType.STRING)
     private Equipement equipement;
 
@@ -21,7 +21,7 @@ public class Salle {
 
     public Salle(String nom, int numeroSalle, Equipement equipement) {
         this.nom = nom;
-        this.NumeroSalle = numeroSalle;
+        this.numeroSalle = numeroSalle;
         this.equipement = equipement;
     }
 
@@ -34,11 +34,11 @@ public class Salle {
     }
 
     public int getNumeroSalle() {
-        return NumeroSalle;
+        return numeroSalle;
     }
 
     public void setNumeroSalle(int numeroSalle) {
-        NumeroSalle = numeroSalle;
+        numeroSalle = numeroSalle;
     }
 
     public Equipement getEquipement() {
@@ -58,6 +58,6 @@ public class Salle {
     }
 
     public String toString() {
-        return "Salle " + nom + " N" + NumeroSalle + " Equipement" + equipement;
+        return "Salle " + nom + " N" + numeroSalle + " Equipement" + equipement;
     }
 }
