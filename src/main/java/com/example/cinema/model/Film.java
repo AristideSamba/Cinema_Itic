@@ -22,7 +22,7 @@ public class Film {
     public Film(){
 
     }
-    public Film(String titre, String courtSynopsis, int duree,  Enum genre, Date dateDeSortie, String image, StatutFilm statut) {
+    public Film(Long id ,String titre, String courtSynopsis, int duree,  Enum genre, Date dateDeSortie, String image, StatutFilm statut) {
         this.titre = titre;
         this.courtSynopsis = courtSynopsis;
         this.duree = duree;
