@@ -1,4 +1,5 @@
 package com.example.cinema.model;
+import com.example.cinema.enums.StatutFilm;
 import jakarta.persistence.*;
 
 import java.util.Date;

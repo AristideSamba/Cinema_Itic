@@ -1,6 +1,7 @@
 package com.example.cinema.model;
 
 
+import com.example.cinema.enums.Equipement;
 import jakarta.persistence.*;
 
 @Entity
@@ -11,13 +12,13 @@ public class Salle {
     private Long id;
     private String nom;
     private int NumeroSalle;
-    private Enum equipement;
+    private Equipement equipement;
 
     public Salle() {
 
     }
 
-    public Salle(String nom, int numeroSalle, Enum equipement) {
+    public Salle(String nom, int numeroSalle, Equipement equipement) {
         this.nom = nom;
         this.NumeroSalle = numeroSalle;
         this.equipement = equipement;
@@ -39,11 +40,11 @@ public class Salle {
         NumeroSalle = numeroSalle;
     }
 
-    public Enum getEquipement() {
+    public Equipement getEquipement() {
         return equipement;
     }
 
-    public void setEquipement(Enum equipement) {
+    public void setEquipement(Equipement equipement) {
         this.equipement = equipement;
     }
 
