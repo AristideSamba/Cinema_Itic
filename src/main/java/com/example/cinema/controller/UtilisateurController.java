@@ -1,6 +1,7 @@
 package com.example.cinema.controller;
 
 import com.example.cinema.model.Utilisateur;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,23 +11,20 @@ import java.util.List;
 @RequestMapping("/api/utilisateurs")
 public class UtilisateurController {
 
-    private final UtilisateursService utilisateursService;
+    private final UtilisateurService utilisateurService;
 
     @GetMapping
     public List<Utilisateur> getUtilisateurs() {
-        return utilisateursService.findAll();
+        return utilisateurService.findAll();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Utilisateur> getUtilisateurById(@PathVariable Long id) {
-        return utilisateurService.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return ResponseEntity.ok(utilisateurService.getAuteurById(id));
     }
 
     @PostMapping
     public ResponseEntity<Utilisateur> createUtilisateur(@RequestBody Utilisateur utilisateur) {
-        Utilisateur  sauvegarde = utilisateurService.save(utilisateur);
-        return ResponseEntity.status(201).body(sauvegarde);
+        return ResponseEntity.status(HttpStatus.CREATED).body(utilisateurService.createUtilisateur(utilisateur));
     }
 }
