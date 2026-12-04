@@ -81,7 +81,7 @@ public class Film {
     public StatutFilm getStatut() {
         return statut;
     }
-    public void setStatut(){
+    public void setStatut(StatutFilm statut){
         this.statut=statut;
     }
 

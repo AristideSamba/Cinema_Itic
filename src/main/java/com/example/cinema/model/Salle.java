@@ -38,7 +38,7 @@ public class Salle {
     }
 
     public void setNumeroSalle(int numeroSalle) {
-        numeroSalle = numeroSalle;
+        this.numeroSalle = numeroSalle;
     }
 
     public Equipement getEquipement() {
