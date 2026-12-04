@@ -53,4 +53,47 @@ public class FilmService {
         Film saved = filmRepository.save(film);
         return FilmDTO.fromEntity(saved);
     }
+    public List<FilmDTO> rechercherParTitre(String titre) {
+        if (titre == null || titre.isBlank()) {
+            return getAllFilms();
+        }
+        return filmRepository.findByTitreContainingIgnoreCase(titre.trim())
+                .stream()
+                .map(FilmDTO::fromEntity)
+                .toList();
+    }
+
+    public FilmDTO modifier(Long id, FilmDTO dto) {
+        if (dto == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Les données du film sont obligatoires");
+        }
+        if (dto.getTitre() == null || dto.getTitre().isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Le titre du film est obligatoire");
+        }
+        if (dto.getDuree() <= 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "La durée du film doit être supérieure à 0 minute");
+        }
+
+        Film film = filmRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Film introuvable : " + id));
+
+        film.setTitre(dto.getTitre().trim());
+        film.setDuree(dto.getDuree());
+
+        Film updated = filmRepository.save(film);
+        return FilmDTO.fromEntity(updated);
+    }
+
+    public void supprimer(Long id) {
+        if (!filmRepository.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Film introuvable : " + id);
+        }
+        filmRepository.deleteById(id);
+    }
+
 }

@@ -33,4 +33,20 @@ public class FilmController {
         FilmDTO cree = filmService.creer(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(cree);
     }
+    @GetMapping("/recherche")
+    public List<FilmDTO> rechercher(@RequestParam(required = false) String titre) {
+        return filmService.rechercherParTitre(titre);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<FilmDTO> modifier(@PathVariable Long id, @RequestBody FilmDTO dto) {
+        return ResponseEntity.ok(filmService.modifier(id, dto));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> supprimer(@PathVariable Long id) {
+        filmService.supprimer(id);
+        return ResponseEntity.noContent().build();
+    }
+
 }
