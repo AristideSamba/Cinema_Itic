@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil – CinéGestion</title>
+    <link rel="stylesheet" href="Cinema.css">
+</head>
+<body data-page="index">
+
+<aside class="sidebar">
+    <h1><a href="index.html">Ciné<span>Gestion</span></a></h1>
+    <nav aria-label="Navigation principale">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="film.html">Films</a>
+        <a href="salle.html">Salles</a>
+        <a href="seance.html">Séances</a>
+    </nav>
+</aside>
+
+<main>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <header class="accueil-titre">
+        <h2>Aujourd’hui au cinéma</h2>
+        <p id="date-jour"></p>
+    </header>
+
+    <div class="stats">
+        <a class="stat" href="film.html"><span class="stat-valeur" id="stat-films">0</span>films</a>
+        <a class="stat" href="salle.html"><span class="stat-valeur" id="stat-salles">0</span>salles</a>
+        <a class="stat" href="seance.html"><span class="stat-valeur" id="stat-seances">0</span>séances à venir</a>
+        <a class="stat" href="seance.html#reservations"><span class="stat-valeur" id="stat-reservations">0</span>réservations</a>
+    </div>
+
+    <div class="raccourcis">
+        <a class="btn" href="seance.html#seance-form">Programmer une séance</a>
+        <a class="btn secondaire" href="film.html#film-form">Ajouter un film</a>
+        <a class="btn secondaire" href="salle.html#salle-form">Ajouter une salle</a>
+    </div>
+
+    <section id="prochaines">
+        <h3 class="sous-titre">Prochaines séances</h3>
+        <div class="tickets" id="prochaines-seances"></div>
+        <p id="prochaines-vide">Aucune séance programmée pour le moment.</p>
+    </section>
+
+    <!-- Modèle d’un ticket : à cloner depuis app.js -->
+    <template id="tpl-ticket">
+        <article class="ticket">
+            <div class="ticket-corps">
+                <p class="ticket-film"></p>
+                <p class="ticket-info"></p>
+            </div>
+            <div class="ticket-souche">
+                <span class="ticket-heure"></span>
+                <span class="ticket-places"></span>
+            </div>
+        </article>
+    </template>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>

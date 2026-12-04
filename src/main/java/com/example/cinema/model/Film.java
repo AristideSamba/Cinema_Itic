@@ -99,27 +99,21 @@ public class Film {
     public String getImage() {
         return image;
     }
-
     public void setImage(String image) {
         this.image = image;
     }
-
     public StatutFilm getStatut() {
         return statut;
     }
-
     public void setStatut(StatutFilm statut) {
         this.statut = statut;
     }
-
     public List<Casting> getCastings() {
         return castings;
     }
-
     public void setCastings(List<Casting> castings) {
         this.castings = castings;
     }
-
     @Override
     public String toString() {
         return "Film \n" +

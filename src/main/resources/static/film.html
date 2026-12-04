@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Films – CinéGestion</title>
+    <link rel="stylesheet" href="Cinema.css">
+</head>
+<body data-page="film">
+
+<aside class="sidebar">
+    <h1><a href="index.html">Ciné<span>Gestion</span></a></h1>
+    <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="film.html" aria-current="page">Films</a>
+        <a href="salle.html">Salles</a>
+        <a href="seance.html">Séances</a>
+    </nav>
+</aside>
+
+<main>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section id="films">
+        <h2>Films</h2>
+        <div class="bloc">
+            <h3 id="film-form-titre">Ajouter un film</h3>
+            <form id="film-form" class="formulaire">
+                <input type="hidden" id="film-id">
+                <label>Titre
+                    <input type="text" id="film-titre" required>
+                </label>
+                <label>Réalisateur
+                    <input type="text" id="film-realisateur">
+                </label>
+                <label>Genre
+                    <input type="text" id="film-genre">
+                </label>
+                <label>Durée (min)
+                    <input type="number" id="film-duree" min="1" required>
+                </label>
+                <label>Date de sortie
+                    <input type="date" id="film-sortie">
+                </label>
+                <div class="actions">
+                    <button type="submit" id="film-submit">Enregistrer le film</button>
+                    <button type="reset" id="film-annuler" class="secondaire">Annuler</button>
+                </div>
+            </form>
+        </div>
+        <div class="tableau">
+            <table id="films-table">
+                <thead>
+                <tr><th>Titre</th><th>Réalisateur</th><th>Genre</th><th>Durée</th><th>Sortie</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="films-body">
+                <tr><td class="vide" colspan="6">Aucun film pour le moment. Ajoutez-en un avec le formulaire.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Séances – CinéGestion</title>
+    <link rel="stylesheet" href="Cinema.css">
+</head>
+<body data-page="seance">
+
+<aside class="sidebar">
+    <h1><a href="index.html">Ciné<span>Gestion</span></a></h1>
+    <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="film.html">Films</a>
+        <a href="salle.html">Salles</a>
+        <a href="seance.html" aria-current="page">Séances</a>
+    </nav>
+</aside>
+
+<main>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section id="seances">
+        <h2>Séances</h2>
+        <div class="bloc">
+            <h3 id="seance-form-titre">Programmer une séance</h3>
+            <form id="seance-form" class="formulaire">
+                <input type="hidden" id="seance-id">
+                <label>Film
+                    <select id="seance-film" required>
+                        <option value="">Choisir un film</option>
+                    </select>
+                </label>
+                <label>Salle
+                    <select id="seance-salle" required>
+                        <option value="">Choisir une salle</option>
+                    </select>
+                </label>
+                <label>Date et heure
+                    <input type="datetime-local" id="seance-date" required>
+                </label>
+                <label>Tarif (€)
+                    <input type="number" id="seance-prix" min="0" step="0.01" required>
+                </label>
+                <div class="actions">
+                    <button type="submit" id="seance-submit">Enregistrer la séance</button>
+                    <button type="reset" id="seance-annuler" class="secondaire">Annuler</button>
+                </div>
+            </form>
+        </div>
+        <div class="tableau">
+            <table id="seances-table">
+                <thead>
+                <tr><th>Film</th><th>Salle</th><th>Date et heure</th><th>Tarif</th><th>Places restantes</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="seances-body">
+                <tr><td class="vide" colspan="6">Aucune séance programmée.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="reservations">
+        <h2>Réservations</h2>
+        <div class="bloc">
+            <h3 id="reservation-form-titre">Nouvelle réservation</h3>
+            <form id="reservation-form" class="formulaire">
+                <input type="hidden" id="reservation-id">
+                <label>Séance
+                    <select id="reservation-seance" required>
+                        <option value="">Choisir une séance</option>
+                    </select>
+                </label>
+                <label>Nom du client
+                    <input type="text" id="reservation-nom" required>
+                </label>
+                <label>E-mail
+                    <input type="email" id="reservation-email" required>
+                </label>
+                <label>Nombre de places
+                    <input type="number" id="reservation-places" min="1" value="1" required>
+                </label>
+                <div class="actions">
+                    <button type="submit" id="reservation-submit">Enregistrer la réservation</button>
+                    <button type="reset" id="reservation-annuler" class="secondaire">Annuler</button>
+                </div>
+            </form>
+        </div>
+        <div class="tableau">
+            <table id="reservations-table">
+                <thead>
+                <tr><th>Client</th><th>E-mail</th><th>Séance</th><th>Places</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="reservations-body">
+                <tr><td class="vide" colspan="5">Aucune réservation pour le moment.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>

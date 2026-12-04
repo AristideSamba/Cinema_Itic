@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Salles – CinéGestion</title>
+    <link rel="stylesheet" href="Cinema.css">
+</head>
+<body data-page="salle">
+
+<aside class="sidebar">
+    <h1><a href="index.html">Ciné<span>Gestion</span></a></h1>
+    <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="film.html">Films</a>
+        <a href="salle.html" aria-current="page">Salles</a>
+        <a href="seance.html">Séances</a>
+    </nav>
+</aside>
+
+<main>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section id="salles">
+        <h2>Salles</h2>
+        <div class="bloc">
+            <h3 id="salle-form-titre">Ajouter une salle</h3>
+            <form id="salle-form" class="formulaire">
+                <input type="hidden" id="salle-id">
+                <label>Nom de la salle
+                    <input type="text" id="salle-nom" required>
+                </label>
+                <label>Capacité (places)
+                    <input type="number" id="salle-capacite" min="1" required>
+                </label>
+                <div class="actions">
+                    <button type="submit" id="salle-submit">Enregistrer la salle</button>
+                    <button type="reset" id="salle-annuler" class="secondaire">Annuler</button>
+                </div>
+            </form>
+        </div>
+        <div class="tableau">
+            <table id="salles-table">
+                <thead>
+                <tr><th>Nom</th><th>Capacité</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="salles-body">
+                <tr><td class="vide" colspan="3">Aucune salle pour le moment. Ajoutez-en une avec le formulaire.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
