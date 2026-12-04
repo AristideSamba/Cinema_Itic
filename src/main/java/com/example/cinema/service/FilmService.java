@@ -8,10 +8,11 @@ import java.util.List;
 
 @Service
 public class FilmService {
-    public FilmRepository filmRepository;
+    private final FilmRepository filmRepository;
     public FilmService(FilmRepository filmRepository) {
         this.filmRepository = filmRepository;
     }
+
 
     public List<Film> getAllFilms() {
         return filmRepository.findAll();
@@ -24,6 +25,4 @@ public class FilmService {
     public Film creerFilm(Film film) {
         return filmRepository.save(film);
     }
-
-
 }

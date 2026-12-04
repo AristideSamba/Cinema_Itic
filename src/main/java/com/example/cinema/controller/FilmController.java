@@ -1,6 +1,7 @@
 package com.example.cinema.controller;
 
 import com.example.cinema.model.Film;
+import com.example.cinema.model.Utilisateur;
 import com.example.cinema.service.FilmService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +18,12 @@ public class FilmController {
         this.filmService = filmService;
     }
     @GetMapping
-    public ResponseEntity<List<Film>> getAll() {
-        return ResponseEntity.ok(filmService.getAllFilms());
+    public List<Film> getFilms(){
+        return filmService.getAllFilms();
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<Film> getFilmById(@PathVariable Long id) {
+        return ResponseEntity.ok(filmService.getFilmById(id));
     }
 
     @PostMapping
