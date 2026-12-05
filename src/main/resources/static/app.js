@@ -118,4 +118,35 @@ function configurerFormulaireFilm() {
                 console.error(erreur);
             });
     });
+    function supprimerFilm(id) {
+        fetch("/api/films/" + id, {
+            method: "DELETE"
+        }).then(function() {
+            chargerFilms();
+        });
+    }
+
+    function modifierFilm(id, film) {
+        fetch("/api/films/" + id, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(film)
+        }).then(function() {
+            chargerFilms();
+        });
+    }
+
+    function rechercherFilms(titre) {
+        fetch("/api/films/recherche?titre=" + titre)
+            .then(function(res) {
+                return res.json();
+            })
+            .then(function(films) {
+                afficherFilms(films);
+            });
+    }
+
+
 }
