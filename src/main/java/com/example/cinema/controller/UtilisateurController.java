@@ -31,4 +31,14 @@ public class UtilisateurController {
     public ResponseEntity<Utilisateur> createUtilisateur(@RequestBody Utilisateur utilisateur) {
         return ResponseEntity.status(HttpStatus.CREATED).body(utilisateurService.createUtilisateur(utilisateur));
     }
+    @PutMapping("/{id}")
+    public ResponseEntity<Utilisateur> modifierUtilisateur(@PathVariable Long id, @RequestBody Utilisateur utilisateur) {
+        return ResponseEntity.ok(utilisateurService.modifierUtilisateur(id, utilisateur));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> supprimerUtilisateur(@PathVariable Long id) {
+        utilisateurService.supprimerUtilisateur(id);
+        return ResponseEntity.noContent().build();
+    }
 }

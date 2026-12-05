@@ -36,5 +36,23 @@ public class CastingService {
         casting.setId(null);
         return castingRepository.save(casting);
     }
+    public Casting update(Long id, Casting casting) {
+        Casting existant = castingRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Casting non trouvé"));
+
+        existant.setFilm(casting.getFilm());
+
+        return castingRepository.save(existant);
+    }
+
+    public void delete(Long id) {
+        if (!castingRepository.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Casting non trouvé");
+        }
+        castingRepository.deleteById(id);
+    }
+
 
 }

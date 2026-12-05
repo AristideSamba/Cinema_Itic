@@ -36,4 +36,29 @@ public class UtilisateurService {
         utilisateur.setId(null);
         return utilisateurRepository.save(utilisateur);
     }
+    public Utilisateur modifierUtilisateur(Long id, Utilisateur utilisateur) {
+        Utilisateur existant = utilisateurRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Utilisateur non trouvé, id: " + id));
+
+        if (utilisateur.getMail() != null
+                && !utilisateur.getMail().equals(existant.getMail())
+                && utilisateurRepository.existsByMail(utilisateur.getMail())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Un utilisateur avec cet email existe deja"
+            );
+        }
+
+        existant.setMail(utilisateur.getMail());
+
+        return utilisateurRepository.save(existant);
+    }
+
+    public void supprimerUtilisateur(Long id) {
+        if (!utilisateurRepository.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Utilisateur non trouvé");
+        }
+        utilisateurRepository.deleteById(id);
+    }
 }
