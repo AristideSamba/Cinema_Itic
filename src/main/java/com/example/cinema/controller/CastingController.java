@@ -1,5 +1,6 @@
 package com.example.cinema.controller;
 
+import com.example.cinema.dto.CastingRequest;
 import com.example.cinema.model.Casting;
 import com.example.cinema.service.CastingService;
 import org.springframework.http.HttpStatus;
@@ -32,10 +33,11 @@ public class CastingController {
     }
 
     @PostMapping
-    public ResponseEntity<Casting> create(@RequestBody Casting casting) {
-        Casting created = castingService.create(casting);
+    public ResponseEntity<Casting> create(@RequestBody CastingRequest request) {
+        Casting created = castingService.createFromRequest(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
+    
     @PutMapping("/{id}")
     public ResponseEntity<Casting> update(@PathVariable Long id, @RequestBody Casting casting) {
         return ResponseEntity.ok(castingService.update(id, casting));

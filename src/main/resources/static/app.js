@@ -51,6 +51,54 @@ function chargerFilms() {
         });
 }
 
+function chargerRealisateurDansCellule(filmId, cellule) {
+    fetch("/api/castings?filmId=" + filmId)
+        .then(function (res) {
+            if (!res.ok) {
+                throw new Error("Erreur chargement casting");
+            }
+            return res.json();
+        })
+        .then(function (castings) {
+            const real = castings.find(function (c) {
+                return c.role === "REALISATEUR";
+            });
+            if (real && real.nomPersonnage) {
+                cellule.textContent = real.nomPersonnage;
+            }
+        })
+        .catch(function (err) {
+            console.error(err);
+        });
+}
+
+function enregistrerRealisateurCasting(filmId, nomRealisateur) {
+    if (!nomRealisateur) {
+        return Promise.resolve();
+    }
+
+    const data = {
+        filmId: filmId,
+        nomPersonnage: nomRealisateur,
+        role: "REALISATEUR"
+    };
+
+    return fetch("/api/castings", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    }).then(function (res) {
+        if (!res.ok) {
+            return res.text().then(function (txt) {
+                throw new Error(txt || "Erreur ajout casting");
+            });
+        }
+        return res.json();
+    });
+}
+
 function afficherFilms(films) {
     const zone = document.getElementById("liste-films");
     if (!zone) {
@@ -71,7 +119,10 @@ function afficherFilms(films) {
         tdTitre.textContent = film.titre || "";
 
         const tdRealisateur = document.createElement("td");
-        tdRealisateur.textContent = film.realisateur || "-";
+        tdRealisateur.textContent = "-";
+        if (film.id) {
+            chargerRealisateurDansCellule(film.id, tdRealisateur);
+        }
 
         const tdGenre = document.createElement("td");
         tdGenre.textContent = film.genre || "-";
@@ -80,7 +131,7 @@ function afficherFilms(films) {
         tdDuree.textContent = film.duree ? film.duree + " min" : "-";
 
         const tdSortie = document.createElement("td");
-        tdSortie.textContent = film.dateSortie || film.sortie || "-";
+        tdSortie.textContent = film.dateDeSortie || film.dateSortie || film.sortie || "-";
 
         const tdActions = document.createElement("td");
 
@@ -88,7 +139,7 @@ function afficherFilms(films) {
         btnModifier.type = "button";
         btnModifier.textContent = "Modifier";
         btnModifier.addEventListener("click", function () {
-            remplirFormulaireFilm(film);
+            remplirFormulaireFilm(film, tdRealisateur.textContent);
         });
 
         const btnSupprimer = document.createElement("button");
@@ -112,7 +163,7 @@ function afficherFilms(films) {
     });
 }
 
-function remplirFormulaireFilm(film) {
+function remplirFormulaireFilm(film, realisateurActuel) {
     const idInput = document.getElementById("film-id");
     const titreInput = document.getElementById("titre");
     const realisateurInput = document.getElementById("realisateur");
@@ -123,10 +174,15 @@ function remplirFormulaireFilm(film) {
 
     if (idInput) idInput.value = film.id || "";
     if (titreInput) titreInput.value = film.titre || "";
-    if (realisateurInput) realisateurInput.value = film.realisateur || "";
+    if (realisateurInput) {
+        realisateurInput.value = realisateurActuel && realisateurActuel !== "-" ? realisateurActuel : "";
+    }
     if (genreInput) genreInput.value = film.genre || "";
     if (dureeInput) dureeInput.value = film.duree || "";
-    if (sortieInput) sortieInput.value = film.dateSortie || film.sortie || "";
+    if (sortieInput) {
+        const dateVal = film.dateDeSortie || film.dateSortie || film.sortie || "";
+        sortieInput.value = dateVal ? String(dateVal).slice(0, 10) : "";
+    }
     if (formTitre) formTitre.textContent = "Modifier le film";
 }
 
@@ -153,12 +209,13 @@ function configurerFormulaireFilm() {
         const duree = Number(document.getElementById("duree").value);
         const sortieEl = document.getElementById("sortie");
 
+        const realisateurNom = realisateurEl ? realisateurEl.value.trim() : "";
+
         const filmData = {
             titre: titre,
-            realisateur: realisateurEl ? realisateurEl.value.trim() : "",
             genre: genreEl ? genreEl.value : "",
             duree: duree,
-            dateSortie: sortieEl && sortieEl.value ? sortieEl.value : null
+            dateDeSortie: sortieEl && sortieEl.value ? sortieEl.value : null
         };
 
         let url = "/api/films";
@@ -183,6 +240,10 @@ function configurerFormulaireFilm() {
                     });
                 }
                 return reponse.json();
+            })
+            .then(function (filmSauvegarde) {
+                const filmId = filmSauvegarde.id || id;
+                return enregistrerRealisateurCasting(filmId, realisateurNom);
             })
             .then(function () {
                 form.reset();
@@ -261,45 +322,57 @@ function chargerSalles() {
 }
 
 function afficherSalles(salles) {
-    const zone = document.getElementById("liste-salles");
-    if (!zone) {
+    const tbody =
+        document.getElementById("salles-body") ||
+        document.getElementById("salles-tbody") ||
+        document.getElementById("liste-salles");
+
+    if (!tbody) {
         return;
     }
 
-    zone.innerHTML = "";
+    tbody.innerHTML = "";
 
-    if (!salles || salles.length === 0) {
-        zone.innerHTML = '<tr><td colspan="4">Aucune salle enregistrée.</td></tr>';
+    if (!Array.isArray(salles) || salles.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.className = "vide";
+        td.colSpan = 4;
+        td.textContent = "Aucune salle enregistrée.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
         return;
     }
 
     salles.forEach(function (salle) {
-        const ligne = document.createElement("tr");
+        const tr = document.createElement("tr");
+
+        const tdNom = document.createElement("td");
+        tdNom.textContent = salle.nom || "-";
 
         const tdNum = document.createElement("td");
-        tdNum.textContent = salle.numeroSalle || salle.numero || salle.nom || "-";
-
-        const tdCap = document.createElement("td");
-        tdCap.textContent = salle.capacite ? salle.capacite + " places" : "-";
+        tdNum.textContent = salle.numeroSalle != null ? salle.numeroSalle : "-";
 
         const tdEquip = document.createElement("td");
         tdEquip.textContent = salle.equipement || "-";
 
         const tdActions = document.createElement("td");
-        const btnSupprimer = document.createElement("button");
-        btnSupprimer.type = "button";
-        btnSupprimer.textContent = "Supprimer";
-        btnSupprimer.addEventListener("click", function () {
-            supprimerSalle(salle.id);
+        const btnSuppr = document.createElement("button");
+        btnSuppr.type = "button";
+        btnSuppr.textContent = "Supprimer";
+        btnSuppr.addEventListener("click", function () {
+            if (typeof supprimerSalle === "function") {
+                supprimerSalle(salle.id);
+            }
         });
-        tdActions.appendChild(btnSupprimer);
+        tdActions.appendChild(btnSuppr);
 
-        ligne.appendChild(tdNum);
-        ligne.appendChild(tdCap);
-        ligne.appendChild(tdEquip);
-        ligne.appendChild(tdActions);
+        tr.appendChild(tdNom);
+        tr.appendChild(tdNum);
+        tr.appendChild(tdEquip);
+        tr.appendChild(tdActions);
 
-        zone.appendChild(ligne);
+        tbody.appendChild(tr);
     });
 }
 
@@ -312,14 +385,27 @@ function configurerFormulaireSalle() {
     form.addEventListener("submit", function (e) {
         e.preventDefault();
 
-        const numEl = document.getElementById("numero-salle") || document.getElementById("nom-salle");
-        const capEl = document.getElementById("capacite");
-        const equipEl = document.getElementById("equipement");
+        const nomEl = document.getElementById("salle-nom");
+        const numEl = document.getElementById("salle-numero");
+        const equipEl = document.getElementById("equipement") || document.getElementById("salle-equipement");
+
+        const nomVal = nomEl ? nomEl.value.trim() : "";
+        const numVal = numEl ? Number(numEl.value) : 0;
+
+        if (!nomVal) {
+            montrerMessage("Le nom de la salle est obligatoire.", "erreur");
+            return;
+        }
+
+        if (!numVal || numVal <= 0) {
+            montrerMessage("Le numéro de salle doit être supérieur à 0.", "erreur");
+            return;
+        }
 
         const salleData = {
-            numeroSalle: numEl ? numEl.value.trim() : "",
-            capacite: capEl ? Number(capEl.value) : 0,
-            equipement: equipEl ? equipEl.value : ""
+            nom: nomVal,
+            numeroSalle: numVal,
+            equipement: equipEl && equipEl.value ? equipEl.value : null
         };
 
         fetch("/api/salles", {
@@ -429,49 +515,86 @@ function chargerSeances() {
 }
 
 function afficherSeances(seances) {
-    const zone = document.getElementById("liste-seances");
-    if (!zone) {
+    const tbody = document.getElementById("seances-body");
+    if (!tbody) {
         return;
     }
 
-    zone.innerHTML = "";
+    tbody.innerHTML = "";
 
-    if (!seances || seances.length === 0) {
-        zone.innerHTML = '<tr><td colspan="5">Aucune séance programmée.</td></tr>';
+    if (!Array.isArray(seances) || seances.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.className = "vide";
+        td.colSpan = 6;
+        td.textContent = "Aucune séance programmée.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
         return;
     }
 
-    seances.forEach(function (seance) {
-        const ligne = document.createElement("tr");
+    seances.forEach(function (s) {
+        const tr = document.createElement("tr");
+
+        const titreFilm =
+            (s.film && (s.film.titre || s.film.nom)) ||
+            s.filmTitre ||
+            (s.filmId ? "Film #" + s.filmId : "-");
+
+        const nomSalle =
+            (s.salle && (s.salle.nom || ("Salle " + s.salle.numeroSalle))) ||
+            s.salleNom ||
+            (s.salleId ? "Salle #" + s.salleId : "-");
+
+        const dateRaw = s.dateHeureDebut || s.dateDebut || s.debut || null;
+        const dateAffichee = dateRaw
+            ? new Date(dateRaw).toLocaleString("fr-FR", {
+                dateStyle: "short",
+                timeStyle: "short"
+            })
+            : "-";
+
+        const tarifVal = s.tarif != null ? Number(s.tarif).toFixed(2) + " €" : "-";
+
+        const placesVal =
+            s.placesRestantes != null
+                ? s.placesRestantes
+                : (s.placesDisponibles != null ? s.placesDisponibles : "-");
 
         const tdFilm = document.createElement("td");
-        tdFilm.textContent = seance.filmTitre || (seance.film && seance.film.titre) || seance.filmId || "-";
+        tdFilm.textContent = titreFilm;
 
         const tdSalle = document.createElement("td");
-        tdSalle.textContent = seance.salleNumero || (seance.salle && seance.salle.numeroSalle) || seance.salleId || "-";
+        tdSalle.textContent = nomSalle;
 
-        const tdDebut = document.createElement("td");
-        tdDebut.textContent = seance.dateHeureDebut || seance.debut || "-";
+        const tdDate = document.createElement("td");
+        tdDate.textContent = dateAffichee;
 
         const tdTarif = document.createElement("td");
-        tdTarif.textContent = seance.tarif != null ? seance.tarif + " €" : "-";
+        tdTarif.textContent = tarifVal;
+
+        const tdPlaces = document.createElement("td");
+        tdPlaces.textContent = placesVal;
 
         const tdActions = document.createElement("td");
-        const btnSupprimer = document.createElement("button");
-        btnSupprimer.type = "button";
-        btnSupprimer.textContent = "Supprimer";
-        btnSupprimer.addEventListener("click", function () {
-            supprimerSeance(seance.id);
+        const btnSuppr = document.createElement("button");
+        btnSuppr.type = "button";
+        btnSuppr.textContent = "Supprimer";
+        btnSuppr.addEventListener("click", function () {
+            if (typeof supprimerSeance === "function") {
+                supprimerSeance(s.id);
+            }
         });
-        tdActions.appendChild(btnSupprimer);
+        tdActions.appendChild(btnSuppr);
 
-        ligne.appendChild(tdFilm);
-        ligne.appendChild(tdSalle);
-        ligne.appendChild(tdDebut);
-        ligne.appendChild(tdTarif);
-        ligne.appendChild(tdActions);
+        tr.appendChild(tdFilm);
+        tr.appendChild(tdSalle);
+        tr.appendChild(tdDate);
+        tr.appendChild(tdTarif);
+        tr.appendChild(tdPlaces);
+        tr.appendChild(tdActions);
 
-        zone.appendChild(ligne);
+        tbody.appendChild(tr);
     });
 }
 
@@ -486,19 +609,32 @@ function configurerFormulaireSeance() {
 
         const filmEl = document.getElementById("seance-film") || document.getElementById("filmId");
         const salleEl = document.getElementById("seance-salle") || document.getElementById("salleId");
-        const debutEl = document.getElementById("date-debut") || document.getElementById("dateHeureDebut");
-        const tarifEl = document.getElementById("tarif");
+        const debutEl = document.getElementById("seance-date") || document.getElementById("date-debut") || document.getElementById("dateHeureDebut");
+        const tarifEl = document.getElementById("seance-prix") || document.getElementById("tarif") || document.getElementById("seance-tarif");
 
-        let debutVal = debutEl ? debutEl.value : "";
-        if (debutVal && debutVal.length === 16) {
+        let debutVal = debutEl ? debutEl.value.trim() : "";
+        if (!debutVal) {
+            montrerMessage("La date et l'heure de début sont obligatoires.", "erreur");
+            return;
+        }
+        if (debutVal.length === 16) {
             debutVal = debutVal + ":00";
         }
 
+        const tarifVal = tarifEl && tarifEl.value !== "" ? Number(tarifEl.value) : 0;
+        if (isNaN(tarifVal) || tarifVal <= 0) {
+            montrerMessage("Le tarif doit être supérieur à 0.", "erreur");
+            return;
+        }
+
+        const filmIdVal = filmEl && filmEl.value !== "" ? Number(filmEl.value) : null;
+        const salleIdVal = salleEl && salleEl.value !== "" ? Number(salleEl.value) : null;
+
         const seanceData = {
-            filmId: filmEl ? Number(filmEl.value) : null,
-            salleId: salleEl ? Number(salleEl.value) : null,
+            filmId: filmIdVal,
+            salleId: salleIdVal,
             dateHeureDebut: debutVal,
-            tarif: tarifEl && tarifEl.value ? Number(tarifEl.value) : null
+            tarif: tarifVal
         };
 
         fetch("/api/seances", {
