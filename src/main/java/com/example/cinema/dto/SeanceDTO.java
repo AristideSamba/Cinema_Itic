@@ -1,5 +1,6 @@
 package com.example.cinema.dto;
 
+import com.example.cinema.enums.Equipement;
 import com.example.cinema.model.Film;
 import com.example.cinema.model.Salle;
 import com.example.cinema.model.Seance;
@@ -15,11 +16,12 @@ public class SeanceDTO {
     private String salleNom;
     private LocalDateTime dateHeureDebut;
     private double tarif;
+    private Equipement salleEquipement;
 
     public SeanceDTO() {
     }
 
-    public SeanceDTO(Long id, Long filmId, String filmTitre, Long salleId, String salleNom, LocalDateTime dateHeureDebut, double tarif) {
+    public SeanceDTO(Long id, Long filmId, String filmTitre, Long salleId, String salleNom, LocalDateTime dateHeureDebut, double tarif, Equipement  salleEquipement) {
         this.id = id;
         this.filmId = filmId;
         this.filmTitre = filmTitre;
@@ -27,6 +29,7 @@ public class SeanceDTO {
         this.salleNom = salleNom;
         this.dateHeureDebut = dateHeureDebut;
         this.tarif = tarif;
+        this.salleEquipement = salleEquipement;
     }
 
     public Long getId() {
@@ -84,6 +87,14 @@ public class SeanceDTO {
     public void setTarif(double tarif) {
         this.tarif = tarif;
     }
+    public Equipement getSalleEquipement() {
+        return salleEquipement;
+    }
+
+    public void setSalleEquipement(Equipement salleEquipement) {
+        this.salleEquipement = salleEquipement;
+    }
+
 
     public static SeanceDTO fromEntity(Seance seance) {
         if (seance == null) {
@@ -101,6 +112,7 @@ public class SeanceDTO {
         if (seance.getSalle() != null) {
             dto.setSalleId(seance.getSalle().getId());
             dto.setSalleNom(seance.getSalle().getNom());
+            dto.setSalleEquipement(seance.getSalle().getEquipement());
         }
         return dto;
     }

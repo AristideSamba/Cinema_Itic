@@ -494,7 +494,10 @@ function chargerOptionsSeance() {
                 salles.forEach(function (s) {
                     const opt = document.createElement("option");
                     opt.value = s.id;
-                    opt.textContent = s.numeroSalle || s.numero || s.nom || ("Salle " + s.id);
+                    const nomSalle = s.nom || ("Salle " + (s.numeroSalle || s.id));
+                    const equip = s.equipement ? " (" + s.equipement + ")" : "";
+                    opt.textContent = nomSalle + equip;
+
                     selectSalle.appendChild(opt);
                 });
             })
@@ -572,7 +575,15 @@ function afficherSeances(seances) {
         tdFilm.textContent = titreFilm;
 
         const tdSalle = document.createElement("td");
+
         tdSalle.textContent = nomSalle;
+        const equipementVal =
+            (s.salle && s.salle.equipement) ||
+            s.salleEquipement ||
+            "-";
+
+        const tdEquipement = document.createElement("td");
+        tdEquipement.textContent = equipementVal;
 
         const tdDate = document.createElement("td");
         tdDate.textContent = dateAffichee;
@@ -596,6 +607,7 @@ function afficherSeances(seances) {
 
         tr.appendChild(tdFilm);
         tr.appendChild(tdSalle);
+        tr.appendChild(tdEquipement)
         tr.appendChild(tdDate);
         tr.appendChild(tdTarif);
         tr.appendChild(tdPlaces);

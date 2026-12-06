@@ -1,13 +1,184 @@
 @import "Cinema.css";
 
-h2{
-    color: white;
+/* Titres principaux sur fond sombre */
+section > h2 {
+    color: #ffffff;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.5px;
 }
 
-.bloc{
-    margin-bottom: 30px;
+/* Message de notification (succès / erreur) */
+#message {
+    min-height: 1.5rem;
+    margin: 0 0 1rem;
+    font-weight: 500;
+    font-size: 0.95rem;
 }
-.tableau{
-    color: white;
-    font-size: 1em;
+
+#message.ok {
+    background: #e6f4ea;
+    color: #137333;
+    border-left: 4px solid #137333;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+}
+
+#message.erreur {
+    background: #fce8e6;
+    color: #b3261e;
+    border-left: 4px solid #b3261e;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+}
+
+/* Bloc formulaire */
+.bloc {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.bloc h3 {
+    font-size: 1.15rem;
+    color: var(--encre);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid #f0ecf2;
+}
+
+/* Grille du formulaire */
+.formulaire {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.1rem 1.25rem;
+    align-items: end;
+}
+
+.formulaire label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #3a3542;
+}
+
+.formulaire input,
+.formulaire select {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid #d5cfd9;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--encre);
+    background-color: #faf9fb;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formulaire input:focus,
+.formulaire select:focus {
+    outline: none;
+    border-color: var(--rideau);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(140, 36, 56, 0.15);
+}
+
+.formulaire .actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+/* Boutons améliorés */
+button,
+.btn {
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--rideau-fonce);
+}
+
+button:active,
+.btn:active {
+    transform: scale(0.98);
+}
+
+button.secondaire:hover,
+.btn.secondaire:hover {
+    background: #f5eaed;
+}
+
+/* Tableau moderne */
+.tableau {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    color: var(--encre);
+}
+
+thead {
+    background: #1e1b24;
+    color: #ffffff;
+}
+
+th {
+    padding: 0.95rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid #ece8ef;
+    font-size: 0.94rem;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: #f9f7fa;
+}
+
+td.vide {
+    text-align: center;
+    color: var(--muted);
+    padding: 2rem 1rem;
+    font-style: italic;
+}
+
+/* Boutons d'action dans les tableaux (Modifier / Supprimer) */
+td button {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+    margin-right: 0.4rem;
+}
+
+td button:last-child {
+    margin-right: 0;
+    background: #3a3542;
+}
+
+td button:last-child:hover {
+    background: #b3261e;
 }
