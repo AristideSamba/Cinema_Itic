@@ -36,10 +36,10 @@
                 <label>Genre
                     <select id="genre" required>
                         <option value="">-- Choisir un genre --</option>
-                        <option value="ACTION">Action</option>
+                        <option value="COMEDIE">Action</option>
                         <option value="FANTASY">Fontaisie</option>
                         <option value="K_DRAMA">K-Drame</option>
-                        <option value="SCIENCE_FICTION">Science-fiction</option>
+                        <option value="SCIENCES_FICTIONS">Science-fiction</option>
                         <option value="DC">DC studios</option>
                         <option value="MARVEL">Marvel</option>
                         <option value="ANIMATION">Animation</option>
@@ -48,8 +48,8 @@
                 <label>Durée (min)
                     <input type="number" id="duree" min="1" required>
                 </label>
-                <label>Date de sortie
-                    <input type="date" id="dateDeSortie">
+                <label>Année de sortie
+                    <input type="number" id="sortie" min="1900" max="2100" placeholder="Ex : 2009" required>
                 </label>
                 <div class="actions">
                     <button type="submit" id="film-submit">Enregistrer le film</button>
@@ -58,6 +58,7 @@
             </form>
         </div>
 
+        <input teype = "text" id="recherche-film" placeholder="Rechercher un film ici">
         <div class="tableau">
             <table id="films-table">
                 <thead>

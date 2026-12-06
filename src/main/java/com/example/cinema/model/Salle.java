@@ -14,15 +14,18 @@ public class Salle {
     private int numeroSalle;
     @Enumerated(EnumType.STRING)
     private Equipement equipement;
+    private int capacite;
 
     public Salle() {
 
     }
 
-    public Salle(String nom, int numeroSalle, Equipement equipement) {
+    public Salle(String nom, int numeroSalle, Equipement equipement, int capacite) {
         this.nom = nom;
         this.numeroSalle = numeroSalle;
         this.equipement = equipement;
+        this.capacite = capacite;
+
     }
 
     public String getNom() {
@@ -55,6 +58,12 @@ public class Salle {
 
     public void setId(Long id) {
         this.id = id;
+    }
+    public int getCapacite(){
+        return capacite;
+    }
+    public void setCapacite(int capacite){
+        this.capacite = capacite;
     }
 
     public String toString() {

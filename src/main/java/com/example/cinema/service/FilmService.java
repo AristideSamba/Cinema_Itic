@@ -83,6 +83,8 @@ public class FilmService {
 
         film.setTitre(dto.getTitre().trim());
         film.setDuree(dto.getDuree());
+        film.setGenre(dto.getGenre());
+        film.setDateDeSortie(dto.getDateDeSortie());
 
         Film updated = filmRepository.save(film);
         return FilmDTO.fromEntity(updated);

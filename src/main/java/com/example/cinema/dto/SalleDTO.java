@@ -9,15 +9,17 @@ public class SalleDTO {
     private String nom;
     private int numeroSalle;
     private Equipement equipement;
+    private int capacite;
 
     public SalleDTO() {
     }
 
-    public SalleDTO(Long id, String nom, int numeroSalle, Equipement equipement) {
+    public SalleDTO(Long id, String nom, int numeroSalle, Equipement equipement,  int capacite) {
         this.id = id;
         this.nom = nom;
         this.numeroSalle = numeroSalle;
         this.equipement = equipement;
+        this.capacite = capacite;
     }
 
     public Long getId() {
@@ -52,6 +54,13 @@ public class SalleDTO {
         this.equipement = equipement;
     }
 
+    public int getCapacite() {
+        return capacite;
+    }
+    public void setCapacite(int capacite) {
+        this.capacite = capacite;
+    }
+
     public static SalleDTO fromEntity(Salle salle) {
         if (salle == null) {
             return null;
@@ -61,6 +70,7 @@ public class SalleDTO {
         dto.setNom(salle.getNom());
         dto.setNumeroSalle(salle.getNumeroSalle());
         dto.setEquipement(salle.getEquipement());
+        dto.setCapacite(salle.getCapacite());
         return dto;
     }
 
@@ -70,6 +80,7 @@ public class SalleDTO {
         salle.setNom(this.nom);
         salle.setNumeroSalle(this.numeroSalle);
         salle.setEquipement(this.equipement);
+        salle.setCapacite(this.capacite);
         return salle;
     }
 }

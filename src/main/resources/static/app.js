@@ -78,7 +78,7 @@ function enregistrerRealisateurCasting(filmId, nomRealisateur) {
     }
 
     const data = {
-        filmId: filmId,
+        filmId : filmId,
         nomPersonnage: nomRealisateur,
         role: "REALISATEUR"
     };
@@ -131,7 +131,8 @@ function afficherFilms(films) {
         tdDuree.textContent = film.duree ? film.duree + " min" : "-";
 
         const tdSortie = document.createElement("td");
-        tdSortie.textContent = film.dateDeSortie || film.dateSortie || film.sortie || "-";
+        const dateBrute = film.dateDeSortie || film.dateSortie || film.sortie;
+        tdSortie.textContent = dateBrute ? new Date(dateBrute).getFullYear() : "-";
 
         const tdActions = document.createElement("td");
 
@@ -181,7 +182,7 @@ function remplirFormulaireFilm(film, realisateurActuel) {
     if (dureeInput) dureeInput.value = film.duree || "";
     if (sortieInput) {
         const dateVal = film.dateDeSortie || film.dateSortie || film.sortie || "";
-        sortieInput.value = dateVal ? String(dateVal).slice(0, 10) : "";
+        sortieInput.value = dateVal ? new Date(dateVal).getFullYear() : "";
     }
     if (formTitre) formTitre.textContent = "Modifier le film";
 }
@@ -215,7 +216,7 @@ function configurerFormulaireFilm() {
             titre: titre,
             genre: genreEl ? genreEl.value : "",
             duree: duree,
-            dateDeSortie: sortieEl && sortieEl.value ? sortieEl.value : null
+            dateDeSortie: sortieEl && sortieEl.value ? sortieEl.value + "-01-01" : null
         };
 
         let url = "/api/films";
@@ -243,7 +244,7 @@ function configurerFormulaireFilm() {
             })
             .then(function (filmSauvegarde) {
                 const filmId = filmSauvegarde.id || id;
-                return enregistrerRealisateurCasting(filmId, realisateurNom);
+                return enregistrerRealisateurCasting(filmId, realisateurNom).catch(function () {});
             })
             .then(function () {
                 form.reset();
@@ -353,6 +354,9 @@ function afficherSalles(salles) {
         const tdNum = document.createElement("td");
         tdNum.textContent = salle.numeroSalle != null ? salle.numeroSalle : "-";
 
+        const tdCapacite = document.createElement("td");
+        tdCapacite.textContent = salle.capacite != null ? salle.capacite + " places" : "-";
+
         const tdEquip = document.createElement("td");
         tdEquip.textContent = salle.equipement || "-";
 
@@ -369,6 +373,7 @@ function afficherSalles(salles) {
 
         tr.appendChild(tdNom);
         tr.appendChild(tdNum);
+        tr.appendChild(tdCapacite);
         tr.appendChild(tdEquip);
         tr.appendChild(tdActions);
 
@@ -387,7 +392,8 @@ function configurerFormulaireSalle() {
 
         const nomEl = document.getElementById("salle-nom");
         const numEl = document.getElementById("salle-numero");
-        const equipEl = document.getElementById("equipement") || document.getElementById("salle-equipement");
+        const capEl = document.getElementById("salle-capacite");
+        const equipEl = document.getElementById("salle-equipement");
 
         const nomVal = nomEl ? nomEl.value.trim() : "";
         const numVal = numEl ? Number(numEl.value) : 0;
@@ -405,6 +411,7 @@ function configurerFormulaireSalle() {
         const salleData = {
             nom: nomVal,
             numeroSalle: numVal,
+            capacite: capEl ? Number(capEl.value) : 0,
             equipement: equipEl && equipEl.value ? equipEl.value : null
         };
 
